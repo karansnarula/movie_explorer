@@ -43,3 +43,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Runtime config with secrets (TMDB API key). Use config/dev.json.example as
+# the template: cp config/dev.json.example config/dev.json
+config/*.json
+!config/*.json.example
+
+# Generated code — recreate with:
+#   dart run build_runner build --delete-conflicting-outputs
+#   flutter gen-l10n
+*.g.dart
+*.freezed.dart
+lib/core/l10n/gen/

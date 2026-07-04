@@ -1,0 +1,68 @@
+{
+  "@@locale": "en",
+
+  "appTitle": "Movie Explorer",
+  "@appTitle": {
+    "description": "Application title shown in the OS task switcher"
+  },
+
+  "tabHome": "Home",
+  "@tabHome": {
+    "description": "Bottom navigation label for the Home tab"
+  },
+  "tabDiscover": "Discover",
+  "@tabDiscover": {
+    "description": "Bottom navigation label for the Discover (trailers) tab"
+  },
+  "tabWatchlist": "Watchlist",
+  "@tabWatchlist": {
+    "description": "Bottom navigation label for the Watchlist tab"
+  },
+  "tabSettings": "Settings",
+  "@tabSettings": {
+    "description": "Bottom navigation label for the Settings tab"
+  },
+
+  "comingSoon": "Coming soon",
+  "@comingSoon": {
+    "description": "Placeholder body for screens not yet implemented"
+  },
+
+  "retry": "Retry",
+  "@retry": {
+    "description": "Button label to retry a failed operation"
+  },
+  "emptyStateTitle": "Nothing here yet",
+  "@emptyStateTitle": {
+    "description": "Generic title for an empty list/screen"
+  },
+
+  "errorNoConnection": "No internet connection",
+  "@errorNoConnection": {
+    "description": "Shown when the device is offline and no cache is available"
+  },
+  "errorTimeout": "The request timed out",
+  "@errorTimeout": {
+    "description": "Shown when a network request exceeds its time limit"
+  },
+  "errorUnauthorized": "Invalid or missing TMDB API key",
+  "@errorUnauthorized": {
+    "description": "Shown when TMDB rejects the API key (HTTP 401)"
+  },
+  "errorNotFound": "We couldn't find what you were looking for",
+  "@errorNotFound": {
+    "description": "Shown when the requested resource does not exist (HTTP 404)"
+  },
+  "errorServer": "Something went wrong on the server",
+  "@errorServer": {
+    "description": "Shown for 5xx responses from TMDB"
+  },
+  "errorCache": "Couldn't read saved data",
+  "@errorCache": {
+    "description": "Shown when the local database fails"
+  },
+  "errorUnexpected": "Something unexpected went wrong",
+  "@errorUnexpected": {
+    "description": "Fallback for unknown errors"
+  }
+}

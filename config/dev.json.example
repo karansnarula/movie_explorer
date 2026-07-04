@@ -1,0 +1,7 @@
+{
+  "ENV": "dev",
+  "APP_NAME": "Movie Explorer (dev)",
+  "TMDB_BASE_URL": "https://api.themoviedb.org/3",
+  "TMDB_API_KEY": "<your TMDB API key — https://www.themoviedb.org/settings/api>",
+  "TMDB_IMAGE_BASE_URL": "https://image.tmdb.org/t/p"
+}

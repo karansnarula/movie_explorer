@@ -1,0 +1,23 @@
+{
+  "@@locale": "th",
+
+  "appTitle": "Movie Explorer",
+
+  "tabHome": "หน้าแรก",
+  "tabDiscover": "สำรวจ",
+  "tabWatchlist": "รายการของฉัน",
+  "tabSettings": "การตั้งค่า",
+
+  "comingSoon": "เร็ว ๆ นี้",
+
+  "retry": "ลองอีกครั้ง",
+  "emptyStateTitle": "ยังไม่มีรายการ",
+
+  "errorNoConnection": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",
+  "errorTimeout": "คำขอหมดเวลา",
+  "errorUnauthorized": "คีย์ TMDB API ไม่ถูกต้องหรือไม่ได้ระบุ",
+  "errorNotFound": "ไม่พบข้อมูลที่คุณค้นหา",
+  "errorServer": "เกิดข้อผิดพลาดที่เซิร์ฟเวอร์",
+  "errorCache": "ไม่สามารถอ่านข้อมูลที่บันทึกไว้",
+  "errorUnexpected": "เกิดข้อผิดพลาดที่ไม่คาดคิด"
+}

@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Analyze & test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.44.4
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
+
+      - name: Generate localizations
+        run: flutter gen-l10n
+
+      - name: Verify formatting (non-generated sources)
+        run: |
+          dart format --set-exit-if-changed $(find lib test -name '*.dart' \
+            ! -name '*.g.dart' ! -name '*.freezed.dart' \
+            ! -path 'lib/core/l10n/gen/*')
+
+      - name: Analyze
+        run: flutter analyze
+
+      # Goldens are font-rendering sensitive across platforms; they are
+      # generated/verified locally and excluded here (see dart_test.yaml).
+      - name: Test
+        run: flutter test --exclude-tags golden --coverage
