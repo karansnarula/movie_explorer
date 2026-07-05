@@ -32,6 +32,24 @@
   "@retry": {
     "description": "Button label to retry a failed operation"
   },
+  "searchHint": "Search movies…",
+  "@searchHint": {
+    "description": "Placeholder inside the home search field"
+  },
+  "offlineBanner": "You're offline — showing saved results",
+  "@offlineBanner": {
+    "description": "Banner shown when the device is offline and the list comes from the local cache"
+  },
+  "searchNoResults": "No results for “{query}”",
+  "@searchNoResults": {
+    "description": "Empty state when a search matches nothing",
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "batman"
+      }
+    }
+  },
   "emptyStateTitle": "Nothing here yet",
   "@emptyStateTitle": {
     "description": "Generic title for an empty list/screen"

@@ -11,6 +11,9 @@
   "comingSoon": "เร็ว ๆ นี้",
 
   "retry": "ลองอีกครั้ง",
+  "searchHint": "ค้นหาภาพยนตร์…",
+  "offlineBanner": "ออฟไลน์อยู่ — แสดงข้อมูลที่บันทึกไว้",
+  "searchNoResults": "ไม่พบผลลัพธ์สำหรับ “{query}”",
   "emptyStateTitle": "ยังไม่มีรายการ",
 
   "errorNoConnection": "ไม่มีการเชื่อมต่ออินเทอร์เน็ต",

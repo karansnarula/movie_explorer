@@ -34,3 +34,13 @@ final class ConnectivityNetworkInfo implements NetworkInfo {
 
 @riverpod
 NetworkInfo networkInfo(Ref ref) => ConnectivityNetworkInfo(Connectivity());
+
+/// Seeds with the current status, then follows connectivity changes — so
+/// watchers (e.g. the offline banner) have a value immediately instead of
+/// waiting for the first transition.
+@riverpod
+Stream<bool> isOnline(Ref ref) async* {
+  final networkInfo = ref.watch(networkInfoProvider);
+  yield await networkInfo.isConnected;
+  yield* networkInfo.onConnectivityChanged;
+}

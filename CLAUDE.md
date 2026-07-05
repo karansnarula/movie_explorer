@@ -41,9 +41,12 @@ Feature-first, three layers, dependencies point inward (presentation → domain 
 - **presentation/** — Riverpod providers/notifiers, screens, widgets. Sees domain only.
 
 Layout: `lib/core/{config,constants,error,l10n,network,router,theme,widgets}`,
-`lib/features/<feature>/{data,domain,presentation}`, `lib/shared/database`.
-Features: `home` (trending + search), `search`, `discover` (trailers), `detail`,
-`watchlist`, `settings`.
+`lib/features/<feature>/{data,domain,presentation}` (+ per-feature `di.dart`
+composition root — the only file that sees both domain and data), and
+`lib/shared/{database,movies}` — `shared/movies` is the shared kernel
+(`Movie` entity + DTOs) used by home/detail/discover/watchlist.
+Features: `home` (trending + in-place debounced search), `discover` (trailers),
+`detail`, `watchlist`, `settings`.
 
 ## Non-obvious rules (get these right)
 
@@ -55,6 +58,13 @@ Features: `home` (trending + search), `search`, `discover` (trailers), `detail`,
 - **Riverpod v3:** `Ref` is a single non-generic type (no per-provider `FooRef`). Wire DI
   with `ref.watch` so overrides propagate. Notifiers bridge `Either`→`AsyncValue` with
   `fold((f) => throw f, (v) => v)`; widgets use `.when(...)` and never re-wrap `Either`.
+- **Riverpod v3 gotchas (learned the hard way):** v3 auto-retries failed providers with
+  backoff — disabled app-wide (`ProviderScope(retry: (_, _) => null)` in `main.dart`);
+  mirror it in every test `ProviderContainer`/`ProviderScope` or error tests hang.
+  `valueOrNull` is gone — `.value` is the null-safe accessor. In container tests, hold a
+  `container.listen(...)` subscription or autoDispose kills the provider mid-`await`.
+  Debounce = rebuild-per-keystroke + `onDispose`-abort before the fetch (see
+  `movie_search_provider.dart`); override `searchDebounceDurationProvider` to zero in tests.
 - **Networking:** `api_key` is added by an interceptor, not per-call. Drift DB is a
   `@Riverpod(keepAlive: true)` singleton; watchlist screen watches reactive `Stream` queries.
 - **Offline-first:** read paths are cache-first, refresh when online, fall back to cache on
