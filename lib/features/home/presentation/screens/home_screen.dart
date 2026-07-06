@@ -1,8 +1,5 @@
-import 'dart:async';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
 import 'package:movie_explorer/core/error/failure_messages.dart';
 import 'package:movie_explorer/core/error/failures.dart';
 import 'package:movie_explorer/core/l10n/l10n.dart';
@@ -147,14 +144,8 @@ class _SearchResultsSection extends ConsumerWidget {
   }
 }
 
-void _openDetail(BuildContext context, Movie movie) {
-  unawaited(
-    context.pushNamed(
-      AppRoute.movieDetail.name,
-      pathParameters: {'id': '${movie.id}'},
-    ),
-  );
-}
+void _openDetail(BuildContext context, Movie movie) =>
+    context.pushMovieDetail(movie.id);
 
 String _messageFor(Object error, AppLocalizations l10n) =>
     error is Failure ? error.toMessage(l10n) : l10n.errorUnexpected;

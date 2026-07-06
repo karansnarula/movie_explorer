@@ -50,6 +50,116 @@
       }
     }
   },
+  "castSection": "Cast",
+  "@castSection": {
+    "description": "Detail page section title for the cast rail"
+  },
+  "trailersSection": "Trailers",
+  "@trailersSection": {
+    "description": "Detail page section title for trailers"
+  },
+  "similarSection": "Similar movies",
+  "@similarSection": {
+    "description": "Detail page section title for the similar-movies rail"
+  },
+  "runtimeMinutes": "{minutes} min",
+  "@runtimeMinutes": {
+    "description": "Movie runtime shown in the detail header",
+    "placeholders": {
+      "minutes": {
+        "type": "int",
+        "example": "148"
+      }
+    }
+  },
+  "watchlistEmptyTitle": "Your watchlist is empty",
+  "@watchlistEmptyTitle": {
+    "description": "Title when the watchlist has no saved movies"
+  },
+  "watchlistEmptySubtitle": "Movies you save will appear here",
+  "@watchlistEmptySubtitle": {
+    "description": "Hint under the empty watchlist title"
+  },
+  "removedFromWatchlist": "Removed from watchlist",
+  "@removedFromWatchlist": {
+    "description": "Snackbar after swiping a movie off the watchlist"
+  },
+  "undo": "Undo",
+  "@undo": {
+    "description": "Snackbar action restoring the removed movie"
+  },
+  "addToWatchlist": "Add to watchlist",
+  "@addToWatchlist": {
+    "description": "Tooltip on the detail FAB when the movie is not saved"
+  },
+  "removeFromWatchlist": "Remove from watchlist",
+  "@removeFromWatchlist": {
+    "description": "Tooltip on the detail FAB when the movie is saved"
+  },
+  "discoverEmpty": "No trailers right now",
+  "@discoverEmpty": {
+    "description": "Empty state when no now-playing movie has a trailer"
+  },
+  "settingsAppearance": "Appearance",
+  "@settingsAppearance": {
+    "description": "Settings section header for the theme selector"
+  },
+  "themeSystem": "System",
+  "@themeSystem": {
+    "description": "Theme option following the OS setting"
+  },
+  "themeLight": "Light",
+  "@themeLight": {
+    "description": "Light theme option"
+  },
+  "themeDark": "Dark",
+  "@themeDark": {
+    "description": "Dark theme option"
+  },
+  "settingsLanguage": "Language",
+  "@settingsLanguage": {
+    "description": "Settings section header for the language selector"
+  },
+  "langEnglish": "English",
+  "@langEnglish": {
+    "description": "English language option — endonym, do not translate"
+  },
+  "langThai": "ไทย",
+  "@langThai": {
+    "description": "Thai language option — endonym, do not translate"
+  },
+  "settingsAbout": "About",
+  "@settingsAbout": {
+    "description": "Settings section header for app information"
+  },
+  "settingsVersion": "Version",
+  "@settingsVersion": {
+    "description": "Label of the app-version row"
+  },
+  "clearWatchlist": "Clear watchlist",
+  "@clearWatchlist": {
+    "description": "Settings action that deletes all saved movies"
+  },
+  "clearWatchlistTitle": "Clear watchlist?",
+  "@clearWatchlistTitle": {
+    "description": "Confirmation dialog title before clearing the watchlist"
+  },
+  "clearWatchlistMessage": "This removes all saved movies and can't be undone.",
+  "@clearWatchlistMessage": {
+    "description": "Confirmation dialog body before clearing the watchlist"
+  },
+  "cancel": "Cancel",
+  "@cancel": {
+    "description": "Generic dialog dismiss action"
+  },
+  "clear": "Clear",
+  "@clear": {
+    "description": "Destructive confirm action in the clear-watchlist dialog"
+  },
+  "watchlistCleared": "Watchlist cleared",
+  "@watchlistCleared": {
+    "description": "Snackbar after the watchlist was cleared"
+  },
   "emptyStateTitle": "Nothing here yet",
   "@emptyStateTitle": {
     "description": "Generic title for an empty list/screen"

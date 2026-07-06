@@ -8,6 +8,7 @@ import 'package:movie_explorer/core/network/network_info.dart';
 import 'package:movie_explorer/features/home/di.dart';
 import 'package:movie_explorer/features/home/domain/usecases/get_trending_movies.dart';
 import 'package:movie_explorer/features/home/domain/usecases/search_movies.dart';
+import 'package:movie_explorer/features/settings/presentation/providers/settings_providers.dart';
 import 'package:movie_explorer/features/settings/presentation/screens/settings_screen.dart';
 import 'package:movie_explorer/shared/movies/domain/movie.dart';
 
@@ -34,6 +35,9 @@ void main() {
           ),
           searchMoviesProvider.overrideWithValue(_StubSearchMovies()),
           isOnlineProvider.overrideWith((ref) => Stream.value(true)),
+          initialSettingsProvider.overrideWithValue(
+            (themeMode: ThemeMode.system, locale: null),
+          ),
         ],
         child: const MovieExplorerApp(),
       ),

@@ -15,8 +15,8 @@ import 'package:movie_explorer/features/home/domain/usecases/get_trending_movies
 import 'package:movie_explorer/features/home/domain/usecases/search_movies.dart';
 import 'package:movie_explorer/features/home/presentation/providers/movie_search_provider.dart';
 import 'package:movie_explorer/features/home/presentation/screens/home_screen.dart';
-import 'package:movie_explorer/features/home/presentation/widgets/movie_card.dart';
 import 'package:movie_explorer/shared/movies/domain/movie.dart';
+import 'package:movie_explorer/shared/movies/presentation/widgets/movie_card.dart';
 
 import '../../../helpers/fixtures.dart';
 

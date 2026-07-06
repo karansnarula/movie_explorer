@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:movie_explorer/core/theme/app_spacing.dart';
-import 'package:movie_explorer/features/home/presentation/widgets/movie_card.dart';
 import 'package:movie_explorer/shared/movies/domain/movie.dart';
+import 'package:movie_explorer/shared/movies/presentation/widgets/movie_card.dart';
 
 /// Responsive poster grid; column count adapts via max tile width instead of
 /// a hardcoded cross-axis count.

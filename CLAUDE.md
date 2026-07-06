@@ -40,11 +40,13 @@ Feature-first, three layers, dependencies point inward (presentation → domain 
   catches exceptions → `Failure`.** DTO→entity mapping lives here (extension mappers).
 - **presentation/** — Riverpod providers/notifiers, screens, widgets. Sees domain only.
 
-Layout: `lib/core/{config,constants,error,l10n,network,router,theme,widgets}`,
+Layout: `lib/core/{config,constants,error,l10n,network,router,services,theme,widgets}`,
 `lib/features/<feature>/{data,domain,presentation}` (+ per-feature `di.dart`
 composition root — the only file that sees both domain and data), and
 `lib/shared/{database,movies}` — `shared/movies` is the shared kernel
-(`Movie` entity + DTOs) used by home/detail/discover/watchlist.
+(`Movie`/`Trailer` entities, DTOs, `MovieCard`) used by home/detail/discover/
+watchlist. Cross-feature use goes through another feature's `di.dart` + domain
+(e.g. detail's FAB and settings' clear both consume watchlist use cases).
 Features: `home` (trending + in-place debounced search), `discover` (trailers),
 `detail`, `watchlist`, `settings`.
 
@@ -69,6 +71,17 @@ Features: `home` (trending + in-place debounced search), `discover` (trailers),
   `@Riverpod(keepAlive: true)` singleton; watchlist screen watches reactive `Stream` queries.
 - **Offline-first:** read paths are cache-first, refresh when online, fall back to cache on
   transient `DioException` before returning a `Failure`.
+- **Local-reactive exception:** watchlist reads return bare `Stream`s (mutations still
+  return `Either`) — wrapping every emission of local-only data in Either poisons UI
+  consumers for errors that can only be programming bugs. Documented on the interface.
+- **Partial-failure policy:** detail page aggregates 4 calls in parallel (`(f1, f2, ...).wait`
+  on a record) — the detail itself is required, cast/trailers/similar degrade to empty.
+  Discover is n+1 by TMDB API shape: lookups capped at 10, concurrent, a failed lookup
+  drops that movie instead of failing the feed.
+- **Settings:** `SharedPreferencesAsync`; initial theme/locale are read in `main()` before
+  `runApp` and seeded via provider overrides (no first-frame flash). The
+  `sharedPreferences`/`initialSettings` providers throw unless overridden — tests must
+  override them.
 - **Routing:** `StatefulShellRoute.indexedStack` for the 4 tabs; detail is pushed `/movie/:id`.
 - **L10n:** every user-facing string (errors included) comes from ARB — no hardcoded copy.
 
@@ -83,7 +96,13 @@ Base `https://api.themoviedb.org/3`, images `https://image.tmdb.org/t/p/{size}/{
 
 Real pyramid: unit (use cases w/ mock repo; repo online/offline/error; `mapDioError`;
 mappers) → notifier (`ProviderContainer` + `overrideWith`, assert `AsyncValue` sequence) →
-widget → a few goldens. Mock with `mocktail`. Goldens are font-render-sensitive: commit
+widget → a few goldens. Mock with `mocktail`. Drift repos test against
+`AppDatabase.forTesting(NativeDatabase.memory())`; prefs tests set
+`SharedPreferencesAsyncPlatform.instance = InMemorySharedPreferencesAsync.empty()`.
+Widget tests avoid real HTTP via poster-less fixtures; unavoidable thumbnails use
+`network_image_mock` + **bounded pumps** (shimmer placeholders animate forever — never
+`pumpAndSettle` a loading image; lazily-built slivers need `scrollUntilVisible`).
+Goldens are font-render-sensitive: commit
 locally and **tag** them so CI skips (`--exclude-tags golden`) unless on a pinned image.
 CI (`ci.yml`, push/PR to develop/main): pub get → build_runner → gen-l10n → format check →
 analyze → test.
